@@ -4,7 +4,7 @@
 
 ## Ownership
 
-Partners product (`partners/partners-signer-sdk`). HandyMan is a consumer, not the owner. Linear project: [JS SDK Signer](https://linear.app/nexum-io/project/js-sdk-signer-88cf22f651e0).
+Partners product (`partners/partners-signer-sdk`). Partner backends are consumers, not owners of this package. Linear project: [JS SDK Signer](https://linear.app/nexum-io/project/js-sdk-signer-88cf22f651e0).
 
 ## Purpose
 
@@ -41,7 +41,7 @@ npm run build        # emit dist/
 - Do not widen the surface: no extra methods on `PartnerSigner`, no options beyond `privateKey`.
 - Never read `process.env` inside the package. Never log the private key. Never put it into an `Error` (message, cause, serialised fields).
 - No product HTTP calls, no ForwardRequest helper, no mnemonic / HD derivation, no KMS or remote signer, no WalletConnect.
-- No product names in code or types (no Escrow / HandyMan / SSO specifics) — the SDK is product-agnostic.
+- No product names in code or types (no Escrow / Partners tenant / SSO specifics) — the SDK is product-agnostic.
 - Keep viem as the only runtime dependency of the SDK. MCP-only dependencies (`@modelcontextprotocol/sdk`, `zod`) live in `mcp/package.json`, never in the root.
 - The MCP reads `PARTNER_SIGNER_PRIVATE_KEY` from its own process env and passes it to `createSigner`; tool namespace is `signer_*` (never `wallet_*` — that is `common-wc-sign-tester`); no key in tool results, `mcp.json` examples, or logs; never `console.log` in the stdio server (stdout is the protocol).
 - Relative imports use explicit `.js` extensions (NodeNext ESM).
